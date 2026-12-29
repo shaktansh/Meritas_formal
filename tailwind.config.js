@@ -86,9 +86,10 @@ export default {
         },
       },
       animation: {
+        'fade-up': 'fade-up 0.5s ease-out both',
         'node-pulse': 'node-pulse 4.5s ease-in-out infinite',
         'dash-flow': 'dash-flow 7s linear infinite',
-        marquee: 'marquee 45s linear infinite',
+        marquee: 'marquee 40s linear infinite',
       },
     },
   },

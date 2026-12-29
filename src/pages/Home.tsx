@@ -1,3 +1,4 @@
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { useSeo } from '@/lib/seo';
@@ -73,7 +74,7 @@ function ServicesOverview() {
     <section className="section-tint py-20 md:py-28">
       <div className="container-site">
         <SectionHeading
-          eyebrow="What We Do"
+          eyebrow="Services"
           title="Real-world evidence studies, concept to manuscript."
           description="A focused set of capabilities designed to support the complete lifecycle of observational research."
         />
@@ -102,46 +103,91 @@ function Approach() {
       num: '1',
       title: 'Frame the Question',
       body: 'We establish the decision the evidence must inform, identify the relevant population and outcomes, and assess feasibility in the intended data source.',
+      points: ['Research question definition', 'Population and outcome identification', 'Feasibility assessment'],
     },
     {
       num: '2',
       title: 'Design Before Analysis',
       body: 'We develop the protocol and statistical analysis plan, defining cohorts, exposure, comparator, endpoints, and sensitivity analyses before analysis begins.',
+      points: ['Protocol and analysis plan', 'Cohort and endpoint definitions', 'Sensitivity analyses planned upfront'],
     },
     {
       num: '3',
       title: 'Analyse Hands-On',
       body: 'Analysis is conducted directly in SAS and SQL, with cohort attrition, definitions, and assumptions documented throughout the process.',
+      points: ['Hands-on SAS and SQL analysis', 'Cohort attrition documented', 'Assumptions made explicit'],
     },
     {
       num: '4',
       title: 'Interpret and Disseminate',
       body: 'Findings are interpreted in context and delivered as a report, presentation, congress abstract, or manuscript, depending on the intended audience.',
+      points: ['Interpretation in context', 'Reports and presentations', 'Congress abstracts and manuscripts'],
     },
   ];
+  const [active, setActive] = React.useState(0);
   return (
     <section className="bg-navy-600 py-20 md:py-28">
       <div className="container-site">
         <SectionHeading dark eyebrow="Our Approach" title="A structured approach to credible evidence." />
-        <div className="mt-14 grid gap-10 md:grid-cols-4 md:gap-6">
-          {stages.map((s, i) => (
-            <Reveal key={s.num} delay={i * 130}>
-              <div className="relative">
-                {i < stages.length - 1 && (
-                  <span
-                    className="absolute left-8 top-8 hidden h-px w-[calc(100%-2rem)] bg-sage-300/50 md:block"
-                    aria-hidden="true"
-                  />
-                )}
-                <div className="relative flex h-16 w-16 items-center justify-center rounded-full border border-sage-300/50 bg-navy-500/40">
-                  <span className="font-serif text-xl text-sage-300">{s.num}</span>
-                </div>
-                <h3 className="mt-6 font-serif text-xl text-white">{s.title}</h3>
-                <p className="mt-3 text-[0.95rem] leading-relaxed text-ivory/85">{s.body}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
+        <Reveal className="mt-14">
+          <div className="relative md:px-2">
+            <div className="absolute left-0 right-0 top-7 hidden h-px bg-sage-300/30 md:block" aria-hidden="true" />
+            <div
+              className="absolute top-7 hidden h-1 -translate-y-1/2 rounded-full bg-gold-400 transition-all duration-500 md:block"
+              style={{ left: '0.5rem', width: `calc(${(active / (stages.length - 1)) * 100}% - ${(active / (stages.length - 1)) * 1}rem)` }}
+              aria-hidden="true"
+            />
+            <div className="relative grid grid-cols-2 gap-6 md:grid-cols-4">
+              {stages.map((s, i) => {
+                const isActive = i === active;
+                return (
+                  <button
+                    key={s.num}
+                    type="button"
+                    onClick={() => setActive(i)}
+                    aria-pressed={isActive}
+                    className="group flex flex-col items-start text-left"
+                  >
+                    <span
+                      className={`relative flex h-14 w-14 items-center justify-center rounded-full border-2 font-serif text-xl transition-all duration-300 ${
+                        isActive
+                          ? 'border-gold-400 bg-gold-400 text-navy-700 shadow-[0_0_24px_rgba(203,174,94,0.45)]'
+                          : 'border-sage-300/50 bg-navy-500/40 text-sage-300 group-hover:border-sage-300 group-hover:text-white'
+                      }`}
+                    >
+                      {s.num}
+                    </span>
+                    <span
+                      className={`mt-4 font-serif text-lg transition-colors duration-300 md:text-xl ${
+                        isActive ? 'text-gold-300' : 'text-ivory/85 group-hover:text-white'
+                      }`}
+                    >
+                      {s.title}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+          <div className="mt-12 min-h-[16rem] rounded-2xl border border-sage-300/20 bg-navy-500/40 p-8 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.5)] md:p-12">
+            <div key={active} className="animate-fade-up">
+              <p className="eyebrow text-gold-300">Stage {stages[active].num} of {stages.length}</p>
+              <h3 className="mt-3 font-serif text-2xl text-white md:text-3xl">{stages[active].title}</h3>
+              <p className="mt-4 max-w-2xl text-[1.05rem] leading-relaxed text-ivory/90">{stages[active].body}</p>
+              <ul className="mt-6 grid gap-3 sm:grid-cols-3">
+                {stages[active].points.map((pt) => (
+                  <li
+                    key={pt}
+                    className="flex items-start gap-2.5 rounded-lg bg-navy-600/60 px-4 py-3 text-sm font-semibold text-sage-200 ring-1 ring-sage-300/15"
+                  >
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-400" aria-hidden="true" />
+                    {pt}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </Reveal>
         <Reveal className="mt-14">
           <LinkArrow to="/services" className="text-sage-300 hover:text-white">
             Understand Our Approach
@@ -400,16 +446,17 @@ export function Home() {
         <div className="container-site grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <Reveal>
             <p className="eyebrow">Introduction</p>
-            <h2 className="mt-4 font-serif text-3xl leading-tight md:text-4xl lg:text-[3rem]">
-              One focused capability. End-to-end observational research.
+            <h2 className="mt-4 font-serif text-4xl leading-[1.15] md:text-5xl lg:text-[3.4rem]">
+              One focused capability.
+              <span className="block italic text-teal-500">End-to-end observational research.</span>
             </h2>
             <div className="divider-fine mt-8" />
           </Reveal>
           <Reveal delay={140}>
             <div className="space-y-5 text-lg leading-relaxed text-charcoal/85">
               <p>
-                Meritas Evidence is a principal-led scientific practice specialising in observational research using
-                real-world data.
+                Meritas Evidence is a <span className="font-serif text-[1.35rem] text-teal-600">principal-led</span>{' '}
+                scientific practice specialising in observational research using real-world data.
               </p>
               <p>
                 We work with health economics and outcomes research, epidemiology, pharmacoepidemiology, and real-world
@@ -419,7 +466,7 @@ export function Home() {
                 Our work spans the full study lifecycle — from research question, protocol, and statistical analysis
                 plan through cohort and endpoint definition, hands-on analysis, interpretation, and dissemination.
               </p>
-              <p className="font-semibold text-navy-600">
+              <p className="font-serif text-2xl leading-snug text-navy-600">
                 The objective is not simply to analyse data. It is to generate evidence that answers a meaningful
                 research or business question.
               </p>
