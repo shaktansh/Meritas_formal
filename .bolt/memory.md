@@ -18,13 +18,16 @@
 - Editorial aesthetic: generous whitespace, consistent section spacing, card designs, button styles, border radii; restrained hover effects (colour transitions, small arrow movement, gentle elevation, underline transitions); no exaggerated animation.
 - Scroll animations: fade-up sections, staggered card reveals, subtle image movement — all respecting `prefers-reduced-motion`.
 - Sticky nav that gains backdrop on scroll, functional mobile hamburger menu, active page indication, smooth scrolling; all buttons must have real destinations.
-- Hero visuals drawn in code (abstract data-network graphic) — no stock photos; founder portrait is a typographic placeholder until a photo is supplied.
+- **Hero visual**: 3D parallax scene (replaced the earlier abstract data-network graphic) with evidence-themed layers — background data grid, patient-pathway curves connecting data points, glowing cohort target with orbiting rings, floating gold patient data points. Layered depth reacts to mouse/touch tilt; background moves least, foreground most; eases back to flat on cursor exit.
+- Floating result cards in hero show real study outputs (e.g. "Cohort identified — n = 12,470", hazard ratio with CI); the study-lifecycle pill (Question → Design → Analysis → Evidence) floats on the front layer. Scene is decorative (`aria-hidden`) and respects reduced motion.
+- No stock photos; founder portrait is a typographic placeholder until a photo is supplied.
 - Publications rendered as elegant editorial cards (title, journal, year, authors) with a "View Publication" button slot reserved for future DOIs/URLs.
 - Accessibility: contrast, keyboard nav, visible focus states, labelled form fields, semantic HTML.
 
 ## Decisions, constraints & rationale
 
 - Stack: Vite + React + TypeScript + Tailwind + lucide-react; no extra UI/icon packages beyond what `.bolt/prompt` allows; `@/` path alias for all modules; react-router for the five routes.
+- Hero parallax built in code (no extra libraries) to honor the minimal-dependency constraint; strength of tilt left adjustable pending user feedback.
 - Contact form persists enquiries to a Supabase `enquiries` table (secure, non-public read), with confirmation on success, error state on failure, privacy note, and clearly documented integration-ready behaviour.
 - SEO: per-page titles, meta descriptions, Open Graph, canonical tags, semantic headings, natural use of RWE/HEOR/pharmacoepidemiology terms — no keyword stuffing.
 - Performance: lazy-loaded images, minimal dependencies, lightweight animations, no layout shifts.
@@ -37,3 +40,4 @@
 - Founder metrics (14 publications, 26 presentations/posters figure) pending confirmation; 2011 founding/career year assumed.
 - Publication DOIs/URLs to be added later — slot reserved, none fabricated.
 - Final domain unknown, so canonical URLs use a placeholder pending confirmation.
+- Hero parallax tilt intensity not yet user-validated (couldn't be visually previewed); awaiting feedback on stronger vs. gentler motion.
