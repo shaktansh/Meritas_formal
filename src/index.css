@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-[#F1F3EC] font-sans text-[1.0625rem] leading-relaxed text-charcoal;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-serif text-navy-600;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    @apply bg-teal-100 text-navy-600;
+  }
+
+  :focus-visible {
+    outline: 2px solid #1D5153;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-8xl px-6 md:px-10 lg:px-16;
+  }
+
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-eyebrow text-teal-500;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm bg-teal-500 px-7 py-3.5 text-sm font-bold text-white
+      transition-all duration-200 hover:bg-teal-600 hover:shadow-lg hover:shadow-teal-500/25 hover:-translate-y-px
+      focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm border border-navy-600/25 bg-white/60 px-7 py-3.5 text-sm font-semibold text-navy-600
+      transition-all duration-200 hover:border-teal-500 hover:text-teal-600 hover:shadow-md
+      focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-500;
+  }
+
+  .btn-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm bg-ivory px-7 py-3.5 text-sm font-semibold text-navy-600
+      transition-all duration-200 hover:bg-white hover:shadow-lg hover:-translate-y-px
+      focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ivory;
+  }
+
+  .link-arrow {
+    @apply inline-flex items-center gap-2 text-[0.95rem] font-bold text-teal-600 transition-colors duration-200 hover:text-navy-600;
+  }
+
+  .link-arrow svg {
+    @apply transition-transform duration-200;
+  }
+
+  .link-arrow:hover svg {
+    @apply translate-x-1;
+  }
+
+  .card {
+    @apply rounded-md border border-navy-600/10 bg-white p-8 shadow-[0_1px_2px_rgba(20,45,56,0.05)]
+      transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-18px_rgba(20,45,56,0.25)] hover:border-teal-500/40;
+  }
+
+  .field-label {
+    @apply mb-2 block text-sm font-semibold text-navy-600;
+  }
+
+  .field-input {
+    @apply w-full rounded-sm border border-navy-600/20 bg-white px-4 py-3 text-sm text-charcoal placeholder:text-charcoal/40
+      transition-colors focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20;
+  }
+
+  .divider-fine {
+    @apply h-px w-16 bg-sage-300;
+  }
+
+  .section-tint {
+    @apply bg-[#F2F5EE];
+  }
+}
+
+@layer utilities {
+  .motion-safe-reveal {
+    @apply motion-safe:transition-all motion-safe:duration-700;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
