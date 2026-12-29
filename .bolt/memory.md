@@ -15,21 +15,21 @@
 ## Visual design & UX direction
 
 - Palette: deep navy + warm white with refined accent tones; DM Serif Display (headings) + Manrope (body).
-- Editorial aesthetic: generous whitespace, consistent section spacing, card designs, button styles, border radii; restrained hover effects (colour transitions, small arrow movement, gentle elevation, underline transitions); no exaggerated animation.
-- Scroll animations: fade-up sections, staggered card reveals, subtle image movement — all respecting `prefers-reduced-motion`.
-- Sticky nav that gains backdrop on scroll, functional mobile hamburger menu, active page indication, smooth scrolling; all buttons must have real destinations.
-- **Hero visual**: 3D parallax scene (replaced the earlier abstract data-network graphic) with evidence-themed layers — background data grid, patient-pathway curves connecting data points, glowing cohort target with orbiting rings, floating gold patient data points. Layered depth reacts to mouse/touch tilt; background moves least, foreground most; eases back to flat on cursor exit.
-- Floating result cards in hero show real study outputs (e.g. "Cohort identified — n = 12,470", hazard ratio with CI); the study-lifecycle pill (Question → Design → Analysis → Evidence) floats on the front layer. Scene is decorative (`aria-hidden`) and respects reduced motion.
+- Editorial aesthetic: generous whitespace, consistent section spacing; restrained hover effects; no exaggerated animation.
+- **User feedback on animation**: the earlier 3D mouse-tilt parallax hero "was not looking good" — replaced with an "Evidence Orbit" concept: glowing teal/navy core labelled "Real-World Evidence", slowly rotating dashed orbit with four stage pills (Question, Design, Analysis, Evidence) staying upright as they circle, gold pulse traveling the ring, pulsing satellite dots, floating lifecycle card. Slow continuous motion (not reactive) chosen so it always looks composed; respects reduced motion. User has license to let assistant pick hero animation concepts freely.
+- **Modern card style** (explicit user request): buttons ("Discuss a Project", "Explore Our Services", all buttons) use generous rounded corners, subtle gradient, soft shadow that deepens/lifts on hover. Same rounded + shadowed treatment on the About/Introduction flowchart (MindMap) boxes — four branch boxes and central navy box — with gentle hover lift.
+- Scroll animations: fade-up sections, staggered card reveals — respecting `prefers-reduced-motion`.
+- Sticky nav with backdrop on scroll, functional mobile hamburger menu, active page indication; all buttons have real destinations.
 - No stock photos; founder portrait is a typographic placeholder until a photo is supplied.
-- Publications rendered as elegant editorial cards (title, journal, year, authors) with a "View Publication" button slot reserved for future DOIs/URLs.
+- Publications rendered as editorial cards (title, journal, year, authors) with a "View Publication" button slot reserved for future DOIs/URLs.
 - Accessibility: contrast, keyboard nav, visible focus states, labelled form fields, semantic HTML.
 
 ## Decisions, constraints & rationale
 
 - Stack: Vite + React + TypeScript + Tailwind + lucide-react; no extra UI/icon packages beyond what `.bolt/prompt` allows; `@/` path alias for all modules; react-router for the five routes.
-- Hero parallax built in code (no extra libraries) to honor the minimal-dependency constraint; strength of tilt left adjustable pending user feedback.
-- Contact form persists enquiries to a Supabase `enquiries` table (secure, non-public read), with confirmation on success, error state on failure, privacy note, and clearly documented integration-ready behaviour.
-- SEO: per-page titles, meta descriptions, Open Graph, canonical tags, semantic headings, natural use of RWE/HEOR/pharmacoepidemiology terms — no keyword stuffing.
+- Hero animation built in code (no extra libraries) to honor the minimal-dependency constraint.
+- Contact form persists enquiries to a Supabase `enquiries` table (secure, non-public read), with success/error states, privacy note, and documented integration-ready behaviour.
+- SEO: per-page titles, meta descriptions, Open Graph, canonical tags, semantic headings, natural use of RWE/HEOR/pharmacoepidemiology terms.
 - Performance: lazy-loaded images, minimal dependencies, lightweight animations, no layout shifts.
 - Pre-completion QA checklist: all links, CTAs, mobile menu, form behaviour, responsive layouts, broken images, console errors, per-page content.
 
@@ -37,7 +37,7 @@
 
 - Official contact email and LinkedIn URL needed (shown as labelled placeholders in footer/contact).
 - Founder photograph: awaiting asset if one will be used.
-- Founder metrics (14 publications, 26 presentations/posters figure) pending confirmation; 2011 founding/career year assumed.
+- Founder metrics (14 publications, 26 presentations/posters) pending confirmation; 2011 founding/career year assumed.
 - Publication DOIs/URLs to be added later — slot reserved, none fabricated.
-- Final domain unknown, so canonical URLs use a placeholder pending confirmation.
-- Hero parallax tilt intensity not yet user-validated (couldn't be visually previewed); awaiting feedback on stronger vs. gentler motion.
+- Final domain unknown; canonical URLs use a placeholder.
+- Evidence Orbit speed may need tuning — user to review and can request faster/slower in one step.

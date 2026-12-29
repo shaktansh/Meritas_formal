@@ -51,7 +51,7 @@ export function MindMap() {
       </svg>
 
       <div className="flex flex-col items-center gap-5 lg:absolute lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2">
-        <div className="w-full max-w-xs rounded-md bg-navy-600 px-8 py-7 text-center shadow-lg lg:w-64 lg:max-w-none">
+        <div className="w-full max-w-xs rounded-2xl bg-navy-600 px-8 py-7 text-center shadow-[0_18px_40px_-14px_rgba(20,45,56,0.5)] lg:w-64 lg:max-w-none">
           <p className="text-[0.65rem] font-bold uppercase tracking-eyebrow text-sage-300">One Focused Capability</p>
           <p className="mt-2 font-serif text-xl leading-snug text-white">
             End-to-End Observational Research
@@ -62,7 +62,11 @@ export function MindMap() {
       {BRANCHES.map((b) => (
         <div
           key={b.title}
-          className={`w-full max-w-xs rounded-md border border-navy-600/10 bg-white p-5 shadow-sm transition-all duration-300 hover:border-teal-500/40 hover:shadow-md lg:absolute lg:w-64 lg:max-w-none lg:-translate-x-1/2 lg:-translate-y-1/2 ${b.pos}`}
+          className={`w-full max-w-xs rounded-2xl border border-navy-600/10 bg-gradient-to-b from-white to-ivory/70 p-5
+            shadow-[0_10px_30px_-8px_rgba(20,45,56,0.14),0_2px_6px_rgba(20,45,56,0.06)]
+            transition-all duration-300 hover:border-teal-500/40
+            hover:shadow-[0_28px_55px_-15px_rgba(20,45,56,0.3),0_4px_10px_rgba(20,45,56,0.08)]
+            lg:absolute lg:w-64 lg:max-w-none lg:-translate-x-1/2 lg:-translate-y-1/2 ${b.pos}`}
         >
           <div className="flex items-center gap-2.5">
             <span className="h-2 w-2 shrink-0 rounded-full bg-teal-500" aria-hidden="true" />

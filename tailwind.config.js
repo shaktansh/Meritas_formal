@@ -84,12 +84,18 @@ export default {
           '0%': { transform: 'translateX(0)' },
           '100%': { transform: 'translateX(-50%)' },
         },
+        'core-pulse': {
+          '0%, 100%': { opacity: '0.4', transform: 'scale(1)' },
+          '50%': { opacity: '1', transform: 'scale(1.06)' },
+        },
       },
       animation: {
         'fade-up': 'fade-up 0.5s ease-out both',
         'node-pulse': 'node-pulse 4.5s ease-in-out infinite',
         'dash-flow': 'dash-flow 7s linear infinite',
         marquee: 'marquee 40s linear infinite',
+        'core-pulse': 'core-pulse 5s ease-in-out infinite',
+        'spin-slow': 'spin 40s linear infinite',
       },
     },
   },
