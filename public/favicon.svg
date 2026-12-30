@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#142D38"/><path d="M14 46V20l10 14 8-14 8 14 10-14v26" fill="none" stroke="#9BAF9E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Meritas Evidence M logo</title>
+  <desc id="desc">White M on a black background</desc>
+  <rect width="512" height="512" fill="#050505"/>
+  <path d="M104 388V124h74l78 96 78-96h74v264h-64V221l-88 106-88-106v167z" fill="#fff"/>
+</svg>

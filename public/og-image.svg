@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Meritas Evidence</title>
+  <desc id="desc">Meritas Evidence — real-world evidence and observational research</desc>
+  <rect width="1200" height="630" fill="#050505"/>
+  <rect x="48" y="48" width="1104" height="534" fill="none" stroke="#fff" stroke-opacity="0.16"/>
+  <path d="M190 408V222h52l98 119 98-119h52v186h-48V288l-102 125-102-125v120z" fill="#fff"/>
+  <circle cx="532" cy="222" r="10" fill="#fff"/>
+  <line x1="650" y1="188" x2="650" y2="442" stroke="#fff" stroke-opacity="0.28"/>
+  <text x="710" y="292" fill="#fff" font-family="DejaVu Sans" font-size="52" font-weight="700">MERITAS</text>
+  <text x="710" y="352" fill="#fff" fill-opacity="0.72" font-family="DejaVu Sans" font-size="25">EVIDENCE</text>
+  <text x="710" y="410" fill="#fff" fill-opacity="0.55" font-family="DejaVu Sans" font-size="18">REAL-WORLD EVIDENCE</text>
+</svg>
